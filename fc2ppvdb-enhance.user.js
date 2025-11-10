@@ -13,7 +13,7 @@
 (function () {
   'use strict';
 
-  function CreateLink(id) {
+  function createLink(id) {
     var link = document.createElement("a");
     link.className = "font-medium text-blue-600 dark:text-blue-500 hover:underline";
     link.textContent = id;
@@ -24,6 +24,12 @@
     return link;
   }
 
+  function appendLink(anchor) {
+      var id = anchor.textContent;
+
+      anchor.textContent = "";
+      anchor.appendChild(createLink(id));
+  }
 
   if (/articles\/bookmark\-ranking/.test(window.location.pathname)) {
     waitForKeyElements("img[data-src*='no-image']", (el) => {
@@ -31,10 +37,7 @@
       el.dataset.src = `https://wumaobi.com/fc2daily/data/FC2-PPV-${id}/cover.jpg`;
 
       var anchor = el.closest("div.relative").querySelector("span.absolute.top-0.left-0");
-      var id = anchor.textContent;
-
-      anchor.textContent = "";
-      anchor.appendChild(CreateLink(id));
+      appendLink(anchor);
     });
   } else if (/articles\//.test(window.location.pathname)) {
     waitForKeyElements("#ArticleImage[src*='no-image']", (el) => {
@@ -44,10 +47,7 @@
 
     waitForKeyElements("h2.title-font", (el) => {
       var anchor = document.querySelector("h2.title-font + div > span");
-      var id = anchor.textContent;
-
-      anchor.textContent = "";
-      anchor.appendChild(CreateLink(id));
+      appendLink(anchor);
     });
   } else {
     waitForKeyElements("#ArticleImage", (el) => {
@@ -57,10 +57,7 @@
       }
 
       var anchor = el.closest('div.relative').querySelector("span.absolute.top-0.left-0");
-      var id = anchor.textContent;
-
-      anchor.textContent = "";
-      anchor.appendChild(CreateLink(id));
+      appendLink(anchor);
     });
   }
 })();
