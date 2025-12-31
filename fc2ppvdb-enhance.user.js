@@ -34,7 +34,7 @@
   if (/articles\/bookmark\-ranking/.test(window.location.pathname)) {
     waitForKeyElements("img[data-src*='no-image']", (el) => {
       var id = el.parentNode.href.split("articles/")[1];
-      el.dataset.src = `https://wumaobi.com/fc2daily/data/FC2-PPV-${id}/cover.jpg`;
+      el.dataset.src = `	https://file.netcdn.space/storage/fc2ppv/${id}/pl.jpg`;
 
       var anchor = el.closest("div.relative").querySelector("span.absolute.top-0.left-0");
       appendLink(anchor);
@@ -42,7 +42,7 @@
   } else if (/articles\//.test(window.location.pathname)) {
     waitForKeyElements("#ArticleImage[src*='no-image']", (el) => {
       var id = document.getElementById("article-info").dataset.videoid;
-      el.src = `https://wumaobi.com/fc2daily/data/FC2-PPV-${id}/cover.jpg`;
+      el.src = `	https://file.netcdn.space/storage/fc2ppv/${id}/pl.jpg`;
     });
 
     waitForKeyElements("h2.title-font", (el) => {
@@ -53,7 +53,7 @@
     waitForKeyElements("#ArticleImage", (el) => {
       if (el.getAttribute('src')?.includes('no-image')) {
         var id = el.parentNode.href.split('articles/')[1];
-        el.src = `https://wumaobi.com/fc2daily/data/FC2-PPV-${id}/cover.jpg`;
+        el.src = `	https://file.netcdn.space/storage/fc2ppv/${id}/pl.jpg`;
       }
 
       var anchor = el.closest('div.relative').querySelector("span.absolute.top-0.left-0");
