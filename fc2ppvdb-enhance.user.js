@@ -13,62 +13,30 @@
 (function () {
   'use strict';
 
-  function createLink(id) {
-    var link = document.createElement("a");
-    link.className = "font-medium text-blue-600 dark:text-blue-500 hover:underline";
-    link.textContent = id;
-    link.href = `https://adult.contents.fc2.com/article/${id}/`
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
+  function fixImages() {
+    document.querySelectorAll('#NoImage').forEach(noImg => {
+      const container = noImg.parentElement;
+      if (!container) return;
 
-    return link;
-  }
+      const articleImg = container.querySelector('#ArticleImage');
+      if (!articleImg) return;
 
-  function appendLink(anchor) {
-      var id = anchor.textContent;
+      // 显示真实图片
+      articleImg.classList.remove('hidden');
+      articleImg.classList.add('block');
 
-      anchor.textContent = "";
-      anchor.appendChild(createLink(id));
-  }
-
-  if (/articles\/bookmark\-ranking/.test(window.location.pathname)) {
-    waitForKeyElements("img[data-src*='no-image']", (el) => {
-      var id = el.parentNode.href.split("articles/")[1];
-      el.dataset.src = `https://wumaobi.com/fc2daily/data/FC2-PPV-${id}/cover.jpg`;
-
-      var anchor = el.closest("div.relative").querySelector("span.absolute.top-0.left-0");
-      appendLink(anchor);
-    });
-  } else if (/articles\//.test(window.location.pathname)) {
-    waitForKeyElements("#ArticleImage[src*='no-image']", (el) => {
-      var id = document.getElementById("article-info").dataset.videoid;
-      el.src = `https://wumaobi.com/fc2daily/data/FC2-PPV-${id}/cover.jpg`;
-    });
-
-    waitForKeyElements("h2.title-font", (el) => {
-      var anchor = document.querySelector("h2.title-font + div > span");
-      appendLink(anchor);
-    });
-  } else {
-    waitForKeyElements("#ArticleImage", (el) => {
-      if (el.getAttribute('src')?.includes('no-image')) {
-        var id = el.parentNode.href.split('articles/')[1];
-        el.src = `https://wumaobi.com/fc2daily/data/FC2-PPV-${id}/cover.jpg`;
-      }
-
-      var anchor = el.closest('div.relative').querySelector("span.absolute.top-0.left-0");
-      appendLink(anchor);
+      // 删除 no-image
+      noImg.remove();
     });
   }
+
+  // 初次执行
+  fixImages();
+
+  // 监听 Vue 懒加载 / 翻页
+  new MutationObserver(fixImages).observe(document.body, {
+    childList: true,
+    subtree: true
+  });
 })();
 
-
-GM_addStyle(`
-    #ArticleImage {
-      display: block !important;
-    }
-
-    #NoImage {
-      display: none !important;
-    }
-`)
